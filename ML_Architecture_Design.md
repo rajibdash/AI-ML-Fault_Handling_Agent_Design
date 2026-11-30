@@ -2,8 +2,6 @@
 ## Machine Learning Framework for Intelligent 6G RAN Fault Handling in live network
 ## My earlier post was there as RAN Guardian KPI Agent but this is another approach for types of primary and secondary fault handling and correction/fix in real time , need to think more and test.
 
----
-
 ## 1. Executive Summary
 
 This wish is establishing a comprehensive Machine Learning (ML) architecture that augments the logical __Fault Handling Agent (FHA)__.
