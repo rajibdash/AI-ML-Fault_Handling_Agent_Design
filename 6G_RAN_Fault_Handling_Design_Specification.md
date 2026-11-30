@@ -1,11 +1,15 @@
 # Fault Handling AI Agent Architecture and its Application
-## A Functional and Conceptual Analysis of the Fault Handling Domain.
-## A thoughtful analysis to offer a fully autonomous future network to operator.
-## Also a needful thought what will be recovery process when any of the agent/sub-agent fails.
-## when Faults (HW or Service/SW) span across the layers and agent actions.
-## Here, not to confuse between Fault Handling and Fault Management
 
----
+```text
+
+A functional and conceptual Analysis of the autonomy of Fault Handling Domain in RAN.
+A thoughtful analysis to offer a fully autonomous future network to operator.
+Also a needful consideration of what will be recovery process when any of the
+agent/sub-agent fails to handle a identified fault,when Faults (HW or Service/SW) span
+across the layers and supported agent actions.
+Here, not to confuse between Fault Handling and Fault Management!
+
+```
 
 ## 1 Introduction
 
