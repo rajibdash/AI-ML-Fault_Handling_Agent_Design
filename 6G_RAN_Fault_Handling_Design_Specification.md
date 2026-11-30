@@ -561,7 +561,9 @@ The transport fragment is structured as a hierarchical dependency tree:
 Troubleshooting targets extraordinary, non-standard conditions (such as software bugs, design flaws, or hardware degradation) that escape automated recovery and require manual analysis by skilled domain experts.
 
 ### I. Logging
-A robust log engine must provide high **time accuracy** (microsecond timestamps pulled from a unified system clock at the exact instant an event occurs) and absolute **information integrity** (log parameters must map directly to the system's core MIM). It must support dynamic, operator-defined **discriminators** to isolate targeted state shifts without modifying the real-time execution speeds of the system.
+A robust log engine must provide high **time accuracy** (microsecond timestamps pulled from a unified system clock at the exact instant an event occurs) 
+and absolute **information integrity** (log parameters must map directly to the system's core MIM). It must support dynamic, operator-defined 
+**discriminators** to isolate targeted state shifts without modifying the real-time execution speeds of the system.
 
 ### II. Performance Monitoring
 Performance counters must mirror the structural design of the log engine, maintaining strict architectural alignment with the unified Information Model to allow experts to correlate traffic counters directly against fault timelines.
@@ -571,17 +573,21 @@ Tracing captures how a system navigates its state space over time, tracking vari
 * **Recording of State Variables**: Uses a background system library to automatically log changes made to a pre-defined set of critical system variables. The publisher runs on a lower priority than payload threads to maintain real-time neutrality.
 * **Recording of Events**: Intercepts low-level execution signals, software traps, exceptions, or raw protocol Service Data Units (SDUs) at the interface plane, maintaining a verifiable execution trail before a failure manifests.
 
-### IV. Post Mortem Dump
+### IV. Post Mortem Dump (PMD)
 When a critical software error forces an abrupt system reset, an exception handler captures the exact execution state before memory clear operations. It writes a complete or pre-filtered snapshot of the active memory image and stack pointer history into a non-volatile repository, allowing developers to reconstruct the pre-crash call chain offline.
 
 ### V. Debug
 Debugging represents the coordinated utilization of logs, code documentation, symbolic tracepoints, and message interception tools. Specialized debug interfaces allow experts to pause internal queues, manipulate inter-process message parameters, and inject mock stimuli to verify edge-case code paths safely.
 
+### VI. DBC_ASSERTS
+RAN schedulers run inside strict real-time TTI loops with deadlines, DBC_* can be used wisely so that for a small fault whole operation would not be stopped in customer environment, if happens then it is very annoying for real time.
+
 ---
 
-## Appendix E: UML Model
+## Appendix E: UML Model - Too critical to realize all  UML design.
 
 The formal UML architecture specifies the structural bindings across five primary logical domains:
+
 1. **Package Overview**: Maps the high-level boundary linkages connecting the System, the FH Agent, the System State, and the Information Model.
 2. **System Package**: Formalizes the collaborations and architectural roles assumed by interacting systems (Managed System, Managing System, Depender, and Dependee).
 3. **System State Package**: Implements the state machines governing the Collective State, dividing variables into private Internal structures and public Exposed/External fields.
