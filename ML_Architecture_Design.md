@@ -6,7 +6,9 @@
 
 ## 1. Executive Summary
 
-This wish is establishing a comprehensive Machine Learning (ML) architecture that augments the logical Fault Handling Agent (FHA).The ML framework enables autonomous, self-learning capabilities for dynamic rule generation, predictive fault detection, and adaptive recovery optimization in distributed telecom network environments.
+This wish is establishing a comprehensive Machine Learning (ML) architecture that augments the logical __Fault Handling Agent (FHA)__.
+The ML framework enables an autonomous, self-learning capabilities for dynamic rule generation, predictive fault detection, and adaptive 
+recovery optimization in distributed telecom network environments in real operation time.
 
 ### Key Objectives
 - **Predictive Analytics**: Anticipate faults before they manifest/show up
@@ -14,14 +16,16 @@ This wish is establishing a comprehensive Machine Learning (ML) architecture tha
 - **Adaptive Recovery**: Optimize recovery procedures based on system state and history
 - **Scalable Intelligence**: Distribute ML inference across network hierarchy
 - **Real-Time Inference**: Sub-millisecond decision latency for critical faults
->NOTE: Need further thoughts!!
+  
+> NOTE: Need further thoughts!!
+
 ---
 
 ## 2. ML Architecture Overview
 
 ### 2.1 Three-Layer Intelligence Model for fault handling
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                    NETWORK-LEVEL AI (OSS/EMS)                   │
 │  • Global topology correlation                                  │
@@ -49,7 +53,7 @@ This wish is establishing a comprehensive Machine Learning (ML) architecture tha
 |  • Fault localization                                           │
 └─────────────────────────────────────────────────────────────────┘
 
-            Central Knowledge Base (Federated Learning)
+        Central Knowledge Base (Federated Learning)
                     ↓
         Knowledge Distribution & Model Updates
 ```
@@ -101,6 +105,7 @@ This wish is establishing a comprehensive Machine Learning (ML) architecture tha
 │  │ ML Decisions    │  │ Configuration │  │ ML Accuracy    │    │
 │  └─────────────────┘  └───────-───────┘  └────────────────┘    │
 └────────────────────────────────────────────────────────────────┘
+
 ```
 
 ---
@@ -110,6 +115,7 @@ This wish is establishing a comprehensive Machine Learning (ML) architecture tha
 ### 3.1 Anomaly Detection Models
 
 #### 3.1.1 Isolation Forest (Edge Level)
+
 **Purpose**: Real-time detection of abnormal operational conditions at Resource Controllers
 
 **Characteristics**:
@@ -123,7 +129,9 @@ This wish is establishing a comprehensive Machine Learning (ML) architecture tha
 - **Training**: Batch updates every 6 hours from clean operational windows
 
 **Implementation**:
-```
+
+```text
+
 Edge Resource Controller
     ↓
 Stream Anomaly Features (windowed)
@@ -133,9 +141,11 @@ Isolation Forest (100 trees, max_depth=10)
 Anomaly Score > Threshold (0.7)
     ↓
 Flag for Condition Detection
+
 ```
 
 #### 3.1.2 Local Outlier Factor (LOF) - Domain Level
+
 **Purpose**: Detect subtle, context-aware anomalies across multiple related resources
 
 **Characteristics**:
@@ -148,12 +158,16 @@ Flag for Condition Detection
 - **Output**: Local density-based outlier score per resource
 
 #### 3.1.3 Autoencoder (Network Level)
+
 **Purpose**: Discover previously unknown fault patterns in global network behavior
 
 **Architecture**:
-```
+
+```text
+
 Encoder: Input(N features) → 128 → 64 → 32 → Bottleneck(8)
 Decoder: Bottleneck(8) → 32 → 64 → 128 → Output(N features)
+
 ```
 - **Latency**: 50-100ms per batch
 - **Input**: Aggregated domain-level summaries (1000+ features)
@@ -180,7 +194,9 @@ Decoder: Bottleneck(8) → 32 → 64 → 128 → Output(N features)
 - **Feature Importance**: Guides suppression rule generation
 
 **Decision Path Interpretation**:
-```
+
+```text
+
 Input: [fault_type, resource_layer, time_since_last_fault, ...]
     ↓
 XGBoost Trees (500 estimators)
@@ -188,13 +204,17 @@ XGBoost Trees (500 estimators)
 Output: P(RootCause_A) = 0.85, P(RootCause_B) = 0.12, ...
     ↓
 Suppression Rules: If RootCause_A, suppress {Resource_1, Resource_2, ...}
+
 ```
 
 #### 3.2.2 Transformer-Based Sequence Model - Network Level
+
 **Purpose**: Discover complex, multi-step root cause chains across network domains
 
 **Architecture**:
-```
+
+```text
+
 Input: Sequence of fault events from multiple domains
     ↓
 Embedding Layer (event_id, timestamp, domain, severity) → 128-dim
@@ -204,6 +224,7 @@ Multi-Head Attention (8 heads, sequence_length=100)
 Feed-Forward Networks
     ↓
 Output: Root cause sequence + confidence
+
 ```
 - **Latency**: 100-200ms
 - **Training**: Supervised on manually correlated incident tickets
@@ -214,10 +235,13 @@ Output: Root cause sequence + confidence
 ### 3.3 Predictive Models
 
 #### 3.3.1 LSTM Time Series Prediction - Domain Level
+
 **Purpose**: Predict resource failure before it occurs (predictive maintenance)
 
 **Architecture**:
-```
+
+```text
+
 Input: Historical metric sequences (t-60 to t-1)
     ↓
 LSTM Layer 1: (64 units, return_sequences=True)
@@ -229,8 +253,11 @@ LSTM Layer 2: (32 units)
 Dense Layers: 16 → 8 → Output (Failure Probability)
     ↓
 Output: P(Failure in next 1h, 4h, 24h)
+
 ```
+
 - **Prediction Horizon**: 1 hour, 4 hours, 24 hours
+  
 - **Input Metrics**:
   - CPU utilization trend
   - Memory fragmentation
@@ -239,6 +266,7 @@ Output: P(Failure in next 1h, 4h, 24h)
 - **Action Trigger**: P(Failure 1h) > 0.7 → Preemptive recovery
 
 #### 3.3.2 Gaussian Mixture Models (GMM) - Edge Level
+
 **Purpose**: Detect early degradation patterns in critical resources
 
 **Characteristics**:
@@ -252,10 +280,13 @@ Output: P(Failure in next 1h, 4h, 24h)
 ### 3.4 Reinforcement Learning for Recovery Optimization
 
 #### 3.4.1 Deep Q-Network (DQN) - Domain Level
+
 **Purpose**: Autonomously learn optimal recovery procedure sequences
 
 **State Space**:
-```
+
+```text
+
 State = {
   fault_type,
   affected_resources[],
@@ -265,10 +296,13 @@ State = {
   SLA_constraints
 }
 Dimension: ~500 features
+
 ```
 
 **Action Space**:
-```
+
+```text
+
 Actions = {
   reset_resource,
   isolate_resource,
@@ -278,10 +312,13 @@ Actions = {
   escalate_to_management
 }
 Total Actions: 50-200 per domain
+
 ```
 
 **Reward Structure**:
-```
+
+```text
+
 Reward = (
   α * (1 if fault_cleared else -1)    // Primary: fault clearance
   + β * (SLA_availability_gained)     // Secondary: service preservation
@@ -289,10 +326,13 @@ Reward = (
   - δ * (recovery_time / target_time) // Penalty: slow recovery
   + ε * (confidence_score)            // Bonus: high-confidence actions
 )
+
 ```
 
 **Network Architecture**:
-```
+
+```text
+
 Input Layer (500 features)
     ↓
 Dense(256, ReLU) + BatchNorm
@@ -302,15 +342,18 @@ Dense(128, ReLU) + Dropout(0.2)
 Dense(64, ReLU)
     ↓
 Output: Q-values for each action (50-200 outputs)
+
 ```
 
 **Training**:
+
 - Offline simulation using fault logs and domain simulator
 - Online fine-tuning from live system outcomes
 - Experience replay buffer: 100K transitions
 - Target network update every 1000 steps
 
 #### 3.4.2 Policy Gradient (Actor-Critic) - Network Level
+
 **Purpose**: Coordinate multi-domain recovery strategies across network
 
 **Components**:
@@ -325,7 +368,7 @@ Output: Q-values for each action (50-200 outputs)
 
 ### 4.1 Data Collection & Streaming
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │              RAW DATA SOURCES                                │
 │  Resource Controllers | Management Agents | Protocol Stacks  │
@@ -374,7 +417,9 @@ Output: Q-values for each action (50-200 outputs)
 ### 4.2 Data Governance & Quality
 
 **Data Schema**:
-```
+
+```text
+
 Fault Event Record:
 ├── Timestamp (ns accuracy)
 ├── Resource_ID (hierarchical path)
@@ -385,6 +430,7 @@ Fault Event Record:
 ├── Recovery_Actions (sequence)
 ├── Outcome (success/failure, recovery_time)
 └── ML_Prediction (model output, confidence)
+
 ```
 
 **Data Quality Checks**:
