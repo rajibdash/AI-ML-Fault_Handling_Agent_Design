@@ -2,12 +2,14 @@
 
 ```text
 
-A functional and conceptual Analysis of the autonomy of Fault Handling Domain in RAN.
+A functional and conceptual analysis of the autonomy of Fault Handling Domain in RAN.
 A thoughtful analysis to offer a fully autonomous future network to operator.
 Also a needful consideration of what will be recovery process when any of the
-agent/sub-agent fails to handle a identified fault,when Faults (HW or Service/SW) span
-across the layers and supported agent actions.
+ai agent/sub-agent fails to handle a identified major/minor fault, when all types of
+faults (HW or Service/SW) span across the layers and supported by agent actions.
 Here, not to confuse between Fault Handling and Fault Management!
+Also, prediction of fault (before event occurence) and real-time fault (while events reported)
+handling by agents are two different views.
 
 ```
 
