@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
-"""Agent System for Fault Handling.
+"""
+Author: Rajib Dash
+Agent System for Fault Handling.
 
 Coordinates the deployment and operation of Fault Handling Agents,
 integrating the AI Framework for ontology management, knowledge base mining,
@@ -8,6 +10,8 @@ and root cause analysis.
 """
 
 from typing import Any, Dict, List, Optional
+
+# Need some fixes for .models issue
 
 from models import (
     AvailabilityStatus, Error, ErrorPrevalence, ExternalState,
@@ -46,7 +50,8 @@ class FaultHandlingAgent:
         else:
             self.kb = None
             self.ai_framework = None
-
+            
+    # Observation point for fault/error manifestation
     def register_observation_point(
         self,
         op: ObservationPoint,
