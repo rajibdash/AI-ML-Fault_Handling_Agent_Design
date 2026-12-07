@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Virtual environments
+.venv/
+venv/
+
+# Intermediate build output (the delivery in dist/ is committed)
+build/
+
+# Operating system
+.DS_Store

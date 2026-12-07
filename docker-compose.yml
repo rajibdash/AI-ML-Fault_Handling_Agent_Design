@@ -1,0 +1,67 @@
+# A small distributed System-of-Systems: three Fault Handling Agent nodes connected
+# over Redis publish/subscribe.
+#
+#   eth-port   (RESOURCE)  BTS_EthPort_0       http://localhost:8001
+#   sctp-path  (PROTOCOL)  BTS_SCTP_Path_0     http://localhost:8002   depends on BTS_EthPort_0
+#   manager    (MANAGER)   EMS_NetworkManager  http://localhost:8003   with AI Framework
+#
+# Start:  docker compose up --build -d
+# Try:    curl -X POST localhost:8001/telemetry -H 'Content-Type: application/json' \
+#              -d '{"op_id": "op_eth_los", "value": 10}'
+#         curl localhost:8002/status     # the SCTP path is now disabled/dependent
+# Stop:   docker compose down
+
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  eth-port:
+    build: .
+    image: fault-handling-agent:1.0.0
+    environment:
+      SYSTEM_ID: BTS_EthPort_0
+      ROLE: RESOURCE
+      IS_MANAGED_BOUNDARY: "true"
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8001:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  sctp-path:
+    image: fault-handling-agent:1.0.0
+    environment:
+      SYSTEM_ID: BTS_SCTP_Path_0
+      ROLE: PROTOCOL
+      DEPENDEE_IDS: BTS_EthPort_0
+      IS_MANAGED_BOUNDARY: "true"
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8002:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      eth-port:
+        condition: service_started
+
+  manager:
+    image: fault-handling-agent:1.0.0
+    environment:
+      SYSTEM_ID: EMS_NetworkManager
+      ROLE: MANAGER
+      ENABLE_AI: "true"
+      IS_MANAGED_BOUNDARY: "true"
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8003:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      eth-port:
+        condition: service_started

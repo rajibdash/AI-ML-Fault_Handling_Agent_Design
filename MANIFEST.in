@@ -1,0 +1,9 @@
+include requirements.txt
+include run_tests.py
+include build_delivery.py
+include Dockerfile
+include docker-compose.yml
+include .dockerignore
+recursive-include test *.py
+recursive-include docs *.md *.png render_diagrams.py
+recursive-include reports *.md *.xml *.txt
