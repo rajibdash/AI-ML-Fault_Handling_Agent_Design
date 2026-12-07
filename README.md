@@ -132,35 +132,35 @@ More diagrams and all flows are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```text
 .
-├── README.md                       this file
-├── pyproject.toml                  package metadata, dependencies, tool configuration
-├── requirements.txt                complete development environment
-├── MANIFEST.in                     additional files of the source distribution
-├── run_tests.py                    runs the test suite and writes reports/
-├── build_delivery.py               builds the complete delivery into dist/
-├── Dockerfile                      container image of one FH Agent service node
-├── docker-compose.yml              three nodes + Redis as a distributed system
+├── README.md                       # This file collect all details about workflow and what FH Agent
+├── pyproject.toml                  # Package metadata, dependencies, tool configuration
+├── requirements.txt                # Details about complete development environment
+├── MANIFEST.in                     # Shows additional files of the source distribution
+├── run_tests.py                    # Runs the test suite and writes reports/
+├── build_delivery.py               # Helps to build the complete delivery into dist/
+├── Dockerfile                      # Container image of one FH Agent service node
+├── docker-compose.yml              # Three nodes + Redis as a distributed system
 ├── .dockerignore
 ├── .gitignore
 ├── AI-ML-Fault_Handling_Agent_Design.code-workspace
 ├── .vscode/
-│   └── settings.json               editor settings (interpreter, import paths, pytest)
+│   └── settings.json               # Editor settings (interpreter, import paths, pytest)
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                  CI loop: compile, type check, test, build, containers
-├── dist/                           the delivery (built by build_delivery.py)
-│   ├── fault-handling-agent-system-1.0.0-delivery.zip   complete delivery archive
-│   ├── fault_handling_agent_system-1.0.0-py3-none-any.whl   installable package
-│   ├── fault_handling_agent_system-1.0.0.tar.gz         source distribution
-│   └── SHA256SUMS.txt              checksums of the three files
+│       └── ci.yml                  # CI loop: compile, type check, test, build, containers
+├── dist/                           # The delivery (built by build_delivery.py)
+│   ├── fault-handling-agent-system-1.0.0-delivery.zip   # Yes, complete delivery archive
+│   ├── fault_handling_agent_system-1.0.0-py3-none-any.whl   # Yes, installable package
+│   ├── fault_handling_agent_system-1.0.0.tar.gz         # Yes, source distribution
+│   └── SHA256SUMS.txt              # Checksums of the three files
 ├── docs/
-│   ├── ARCHITECTURE.md             architecture, diagrams and flows of the implementation
-│   ├── SPEC_ALIGNMENT.md           specification -> code -> test traceability
-│   ├── DELIVERY.md                 build, package, container and release guide
-│   ├── diagrams/                   the diagrams of the documentation as PNG images
-│   ├── render_diagrams.py          renders the Mermaid diagrams to docs/diagrams/
-│   ├── 6G_RAN_Fault_Handling_Design_Specification.md
-│   ├── ML_Architecture_Design.md
+│   ├── ARCHITECTURE.md             # Details of architecture, diagrams and flows of the implementation
+│   ├── SPEC_ALIGNMENT.md           # Specification -> code -> test traceability
+│   ├── DELIVERY.md                 # Build, package, container and release guide
+│   ├── diagrams/                   # The diagrams of the documentation as PNG images
+│   ├── render_diagrams.py          # Renders the Mermaid diagrams to docs/diagrams/
+│   ├── 6G_RAN_Fault_Handling_Design_Specification.md # Extraction info from Fault Handling design document
+│   ├── ML_Architecture_Design.md    
 │   ├── FH AI Agent Architecture and Application(ML Ops).pdf
 │   ├── Alarm Raise-Cease and Reporting.pdf
 │   └── O-RAN.WG4.TS.MP.0-R005-v22.00.pdf
