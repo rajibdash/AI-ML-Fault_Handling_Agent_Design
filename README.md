@@ -57,15 +57,15 @@ This repository contains the design documents and the Python implementation
 (`fault_handling_agent`, version 1.0.0) of the **Fault Handling Agent (FH Agent)**
 described in [Fault Handling Agent Architecture and its Application](<docs/FH AI Agent Architecture and Application(ML Ops).pdf>).
 
-## What it is
+## What it is FH Agent?
 
 A network is a System of Systems: ports, protocol layers, boards, network elements,
 management systems. Instead of one central fault management function, **every System
 gets its own small FH Agent** that
 
-1. identifies problems within its own scope,
-2. tries to recover from them, and
-3. if that fails, reports the **root cause** (and nothing else) to the next level.
+1. Identifies problems within its own scope and limitations,
+2. Tries hard to recover from them, and
+3. If that fails, reports the **root cause** (and nothing else) to the next level within System.
 
 The output of a lower level agent (a System Failure / Alarm) is an observation for the
 agent on the next level, so faults are handled as close to their origin as possible and
