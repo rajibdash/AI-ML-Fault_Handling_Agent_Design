@@ -160,31 +160,31 @@ More diagrams and all flows are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │   ├── diagrams/                   # The diagrams of the documentation as PNG images
 │   ├── render_diagrams.py          # Renders the Mermaid diagrams to docs/diagrams/
 │   ├── 6G_RAN_Fault_Handling_Design_Specification.md # Extraction info from Fault Handling design document
-│   ├── ML_Architecture_Design.md    
-│   ├── FH AI Agent Architecture and Application(ML Ops).pdf
-│   ├── Alarm Raise-Cease and Reporting.pdf
-│   └── O-RAN.WG4.TS.MP.0-R005-v22.00.pdf
+│   ├── ML_Architecture_Design.md   # Extraction info for ML Framework
+│   ├── FH AI Agent Architecture and Application(ML Ops).pdf # Full design specification for Fault Handling and management.
+│   ├── Alarm Raise-Cease and Reporting.pdf # A try to view difference between FH and FM
+│   └── O-RAN.WG4.TS.MP.0-R005-v22.00.pdf # O-RAN M-Plane specification for Fault handling part
 ├── reports/
-│   ├── TEST_REPORT.md              summary of the latest test run
-│   ├── junit.xml                   result of every test case (JUnit XML)
-│   ├── coverage.xml                line coverage (Cobertura XML)
-│   └── test_output.txt             complete console output of the test run
+│   ├── TEST_REPORT.md              # Summary of the latest test run
+│   ├── junit.xml                   # Result of every test case (JUnit XML)
+│   ├── coverage.xml                # Line coverage (Cobertura XML)
+│   └── test_output.txt             # Complete console output of the test run
 ├── src/
-│   └── fault_handling_agent/       the Python package
-│       ├── __init__.py             public API and version
-│       ├── models.py               information entities (Fault, Error, Failure, State, ...)
-│       ├── stereotypes.py          the 7 functional Stereotypes and the filter models
-│       ├── agent_system.py         FaultHandlingAgent and SystemNode (System of Systems)
-│       ├── information_model.py    Managed Objects, Notifications, event reporting
-│       ├── ai_framework.py         Knowledge Base, data mining, online learning
-│       ├── timeseries_detector.py  LSTM Autoencoder condition detection (PyTorch)
-│       ├── resource_model.py       resource objects and dynamic bindings
-│       ├── bts_transport.py        application example: base station transport
-│       ├── oran_fm.py              O-RAN fault management of an O-RU: alarm lists, alarm notifications
-│       ├── accuracy.py             Failure Notification Accuracy measures
-│       ├── troubleshooting.py      log service, counters, tracing, post mortem dump
-│       ├── service_node.py         one System as a web service (FastAPI + Redis)
-│       └── train_and_test.py       end-to-end verification scenarios (`fha-verify`)
+│   └── fault_handling_agent/       # The Python package built
+│       ├── __init__.py             # Public APIs and version
+│       ├── models.py               # Information entities (Fault, Error, Failure, State, ...)
+│       ├── stereotypes.py          # The 7 functional Stereotypes and the filter models
+│       ├── agent_system.py         # FaultHandlingAgent and SystemNode (System of Systems)
+│       ├── information_model.py    # Managed Objects, Notifications, event reporting
+│       ├── ai_framework.py         # Knowledge Base, data mining, online learning
+│       ├── timeseries_detector.py  # LSTM Autoencoder condition detection (PyTorch)
+│       ├── resource_model.py       # Resource objects and dynamic bindings
+│       ├── bts_transport.py        # Application example: base station transport
+│       ├── oran_fm.py              # O-RAN fault management of an O-RU: alarm lists, alarm notifications
+│       ├── accuracy.py             # Failure Notification Accuracy measures
+│       ├── troubleshooting.py      # Log service, counters, tracing, post mortem dump
+│       ├── service_node.py         # One System as a web service (FastAPI + Redis)
+│       └── train_and_test.py       # Traning and end-to-end verification scenarios (`fha-verify`)
 └── test/
     ├── test_stereotypes.py         # Each Stereotype on its own
     ├── test_filters.py             # The filter models
