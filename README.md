@@ -186,19 +186,19 @@ More diagrams and all flows are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │       ├── service_node.py         one System as a web service (FastAPI + Redis)
 │       └── train_and_test.py       end-to-end verification scenarios (`fha-verify`)
 └── test/
-    ├── test_stereotypes.py         each Stereotype on its own
-    ├── test_filters.py             the filter models
-    ├── test_fault_handling_agent.py  Fault Threads within one agent
-    ├── test_system_node.py         dependencies, redundancy, hierarchy, service outages
-    ├── test_information_model.py   Managed Objects, Notifications, Exposed State
-    ├── test_ai_framework.py        Knowledge Base, data mining, learning loop
-    ├── test_lstm_anomaly_detection.py  LSTM Autoencoder detector end to end
-    ├── test_bts_transport.py       alarm storm scenario and resource model
-    ├── test_oran_fm.py             O-RAN alarm lists, notifications, common alarms, mapping from FH Agents
-    ├── test_accuracy.py            notification accuracy measures
-    ├── test_troubleshooting.py     logging, counters, tracing, dump
-    ├── test_service_node.py        HTTP interface of the service node
-    └── test_e2e_scenarios.py       the verification scenarios of train_and_test.py
+    ├── test_stereotypes.py         # Each Stereotype on its own
+    ├── test_filters.py             # The filter models
+    ├── test_fault_handling_agent.py  # Fault Threads within one agent
+    ├── test_system_node.py         # dependencies, redundancy, hierarchy, service outages
+    ├── test_information_model.py   # Managed Objects, Notifications, Exposed State
+    ├── test_ai_framework.py        # Knowledge Base, data mining, learning loop
+    ├── test_lstm_anomaly_detection.py  # LSTM Autoencoder detector end to end
+    ├── test_bts_transport.py       # Alarm storm scenario and resource model
+    ├── test_oran_fm.py             # O-RAN alarm lists, notifications, common alarms, mapping from FH Agents
+    ├── test_accuracy.py            # Notification accuracy measures
+    ├── test_troubleshooting.py     # Logging, counters, tracing, dump
+    ├── test_service_node.py        # HTTP interface of the service node
+    └── test_e2e_scenarios.py       # The verification scenarios of train_and_test.py
 ```
 
 Folders created by the tools and not committed: `.venv/` (virtual environment),
