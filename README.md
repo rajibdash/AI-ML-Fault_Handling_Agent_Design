@@ -389,6 +389,101 @@ Results: <https://github.com/rajibdash/AI-ML-Fault_Handling_Agent_Design/actions
 The complete mapping with tests and deviations is in
 [docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md).
 
+## Things to know
+
+Points that anyone who takes this repository further should have in mind. They are
+collected here from the other documents; the links lead to the details.
+
+### Where version 1.0.0 stands
+
+| Topic | Status |
+|---|---|
+| Tests | All tests pass and the type check reports no errors. The numbers of the delivered version are in [reports/TEST_REPORT.md](reports/TEST_REPORT.md). |
+| Verified on the development machine | macOS (x86_64) with Python 3.12 only: compile, type check, tests, package build, installation of the wheel in a clean environment and `fha-verify`. |
+| Verified by the CI workflow only | Python 3.10, Linux, the container image and the distributed example with Redis. Docker was not available on the development machine, so `Dockerfile` and `docker-compose.yml` have never been run there. |
+| First CI run | Passed with all four jobs on 7 December 2026: <https://github.com/rajibdash/AI-ML-Fault_Handling_Agent_Design/actions/runs/47816852551> |
+| Coverage gap | The Redis paths of `service_node.py` are exercised only by the `docker` job of the CI workflow, not by the test suite. |
+
+### Open points that need a decision or a confirmation
+
+| # | Point | What to do |
+|---|---|---|
+| 1 | **There is no licence file.** Without one, nobody is granted the right to use, copy or distribute the material. | The owner adds a `LICENSE` file before the package is handed over. |
+| 2 | **The O-RAN specification is a third-party document.** [docs/O-RAN.WG4.TS.MP.0-R005-v22.00.pdf](docs/O-RAN.WG4.TS.MP.0-R005-v22.00.pdf) belongs to the O-RAN ALLIANCE and has its own terms of use. It is kept out of the delivery archive on purpose, but it is in this repository. | Check against the terms of the O-RAN ALLIANCE whether the file may stay in a repository that others can read; if not, remove it and refer to the source. |
+| 3 | **Alarms of severity WARNING** are notified when they are raised and cleared but are kept in no alarm list. The O-RAN specification excludes them from the lists and does not state the notification explicitly. | Confirm the intended behaviour ([docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), section 6.2, row 1). |
+| 4 | **Severity of an O-RAN alarm** is derived from the impact of the failure (unusable: CRITICAL, still working: MINOR, otherwise MAJOR) and then brought to the closest severity the alarm definition allows. | Confirm or replace by the conditions of Annex A ([docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), section 6.2, rows 2 and 3). |
+| 5 | **Failure Notification Quality (Appendix A).** The first factor of the formula is implemented inverted relative to the printed specification, because the printed form cannot stay within the stated range 0..1. | Confirm the intended formula with the author of the specification ([docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), section 3, row 1). |
+
+### Limits to remember when using the package
+
+* **It is a reference implementation**, not a product qualified for a live network
+  (see [Disclaimer](#disclaimer)).
+* **O-RAN: behaviour without the protocol.** `oran_fm.py` implements what the fault
+  management function does (alarm lists, notifications, alarm identity). The NETCONF
+  protocol, the YANG/XML encoding and configured subscriptions towards an
+  Event-Collector are not implemented, so it cannot be connected to a real O-RU
+  Controller as it is.
+* **O-RAN: the common alarm table is an index.** `COMMON_ALARMS` holds fault-id, name,
+  source, severities and alarm type of the 45 common alarms. The start and cancel
+  conditions, the filter times and the detection itself are hardware specific and have
+  to be connected by the integrator.
+* **Learned parameters are applied only on request.** The AI Framework learns after
+  every Fault Thread, but the agent changes its behaviour only when
+  `apply_ai_parameters()` is called. Learned rules are not validated before that and
+  have to be reviewed.
+* **Recovery procedures are trusted.** The agent takes the return value of a procedure
+  as proof that the Error is gone.
+* **The service node is not secured.** The HTTP interface and Redis are used without
+  authentication, and a node that starts late misses earlier State changes.
+* **Everything is kept in memory.** Knowledge Base, Fault Thread history, logs and the
+  historical-alarm-list are lost at restart.
+
+The complete list with priorities and proposed improvements is in
+[Technical debt and planned improvements](#technical-debt-and-planned-improvements);
+what is not implemented of the specifications is in
+[docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), sections 4 and 6.3.
+
+### Rules for changing the repository
+
+1. **Work in the project environment.** Create `.venv` as described in
+   [Quick start](#quick-start) and run every tool from it. The folder is not committed.
+2. **Rebuild before every commit.** `reports/` and `dist/` are committed, so they go out
+   of step with the sources unless `python build_delivery.py` is run after the last
+   change. It runs the tests, writes the reports, builds the packages and the archive
+   and writes the checksums. This also applies to a change of this file, because the
+   README is part of the packages.
+3. **Check before building:**
+   `python -m compileall -q src test run_tests.py build_delivery.py` and `pyright`
+   must report no errors. The CI workflow runs the same commands.
+4. **Keep to Python 3.10 syntax.** The package declares `requires-python >=3.10`;
+   Python 3.10 is tested only by the CI workflow.
+5. **Use event time in tests.** Pass explicit timestamps to `inject_telemetry` and let
+   time pass with `poll(now)`; do not wait with `sleep`. The LSTM test relies on a
+   fixed random seed.
+6. **Edit diagrams in their Mermaid source**, never the image. The source is in the
+   collapsible block "Diagram source (Mermaid)" below each image. Then run
+   `python docs/render_diagrams.py` (needs Node.js, the Mermaid command line tool and a
+   browser; see [docs/DELIVERY.md](docs/DELIVERY.md), section 10) and look at the new
+   image: long labels are easily cut off or overlap.
+7. **A new source module is listed in six places:** the module list and the exports in
+   `src/fault_handling_agent/__init__.py`, the repository tree and the mapping table
+   in this file, the package diagram in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+   (section 3), [docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), and a test module of
+   its own in `test/`.
+8. **Conventions of the Python files.** Every file starts with a module description
+   that names the author; every class, function and test has a description; a test
+   names the section of the specification it verifies.
+9. **Do not copy text of third-party specifications into the repository.** The common
+   alarm table contains only the identifying columns of Annex A for this reason; the
+   descriptive text stays in the specification.
+10. **A new version number is set in several places:** `__version__` in
+    `src/fault_handling_agent/__init__.py`, the image tags in `docker-compose.yml`, the
+    comments in `Dockerfile`, and the file names and links in this file and in
+    [docs/DELIVERY.md](docs/DELIVERY.md). The release checklist is in
+    [docs/DELIVERY.md](docs/DELIVERY.md), section 11.
+11. **A new workflow is added to the table in [Workflows](#workflows).** At present
+    there is one workflow, CI.
+
 ## Technical debt and planned improvements
 
 Known limitations of version 1.0.0, each with the improvement proposed for it.

@@ -201,4 +201,4 @@ src/fault_handling_agent/troubleshooting.py          95      2    98%
 ---------------------------------------------------------------------
 TOTAL                                              2056     69    97%
 Coverage XML written to file ./reports/coverage.xml
-======================= 164 passed, 1 warning in 15.39s ========================
+======================= 164 passed, 1 warning in 14.72s ========================
