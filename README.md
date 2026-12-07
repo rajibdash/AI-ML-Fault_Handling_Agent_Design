@@ -389,10 +389,18 @@ Results: <https://github.com/rajibdash/AI-ML-Fault_Handling_Agent_Design/actions
 The complete mapping with tests and deviations is in
 [docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md).
 
-## Things to know
+## Things to know and technical debt
 
 Points that anyone who takes this repository further should have in mind. They are
 collected here from the other documents; the links lead to the details.
+
+| Part | Content |
+|---|---|
+| [Where version 1.0.0 stands](#where-version-100-stands) | what was verified, and where |
+| [Open points that need a decision or a confirmation](#open-points-that-need-a-decision-or-a-confirmation) | questions for the owner of the code |
+| [Limits to remember when using the package](#limits-to-remember-when-using-the-package) | the most important limitations in short |
+| [Rules for changing the repository](#rules-for-changing-the-repository) | how to keep sources, reports, packages and documents in step |
+| [Technical debt and planned improvements](#technical-debt-and-planned-improvements) | every known limitation with its priority and the improvement proposed for it |
 
 ### Where version 1.0.0 stands
 
@@ -484,13 +492,13 @@ what is not implemented of the specifications is in
 11. **A new workflow is added to the table in [Workflows](#workflows).** At present
     there is one workflow, CI.
 
-## Technical debt and planned improvements
+### Technical debt and planned improvements
 
 Known limitations of version 1.0.0, each with the improvement proposed for it.
 Priority: **H** should be solved before use in an operational network, **M** improves
 robustness or maintainability, **L** is a refinement.
 
-### Fault Handling Agent
+#### Fault Handling Agent
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
@@ -503,7 +511,7 @@ robustness or maintainability, **L** is a refinement.
 | 7 | L | The External State values "dependent + failed" and "degraded + failed" of Table 3 are never produced; administrative and usage state are not modelled. | Less precise state for a System that has its own fault during a Dependee outage. | Combine the status values when several kinds of Error are prevalent. |
 | 8 | L | Fault propagation between Systems in one process is synchronous and recursive. | Very deep dependency chains are limited by the recursion depth; one slow recovery procedure delays the whole chain. | Queue based propagation. |
 
-### AI Framework
+#### AI Framework
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
@@ -515,7 +523,7 @@ robustness or maintainability, **L** is a refinement.
 | 14 | L | Exploration in the recovery ranking uses the global random generator. | Results are not reproducible unless exploration is switched off. | An injectable, seedable random generator. |
 | 15 | L | The AI Framework receives the agent as an untyped object (`Any`) to avoid a circular import. | The type checker cannot check these calls. | A typing protocol for the agent interface. |
 
-### Service node and deployment
+#### Service node and deployment
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
@@ -525,7 +533,7 @@ robustness or maintainability, **L** is a refinement.
 | 19 | M | The Redis paths of `service_node.py` are not covered by the local tests (61 % line coverage of that module); they are exercised only by the container job of the CI pipeline. Docker was not available on the development machine. | Regressions in the Redis code show only in CI. | Tests with an in-memory Redis stand-in. |
 | 20 | L | Nobody consumes the channel `fha:alarms` in the example system. | The alarms are published but not collected. | An alarm collector service as part of the example. |
 
-### Packaging, tooling and documentation
+#### Packaging, tooling and documentation
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
@@ -539,14 +547,14 @@ robustness or maintainability, **L** is a refinement.
 | 28 | L | The diagram images are rendered by a separate step that needs Node.js and a browser. | Images can lag behind their Mermaid source. | Render in the CI pipeline and fail if an image is out of date. |
 | 29 | L | The verification scenarios (`train_and_test.py`) are shipped inside the package. | Test code in the installed package. | Keep `fha-verify` but move the scenarios to a separate module or extra. |
 
-### Specification
+#### Specification
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
 | 30 | M | The formula of the Failure Notification Quality (Appendix A) is implemented with its first factor inverted relative to the printed specification, because the printed form cannot stay within the stated range 0..1. | The measure follows the implementer's reading of the specification. | Confirm the intended formula with the author of the specification and align one of the two. |
 | 31 | M | Parts of the specification are not implemented (see [docs/SPEC_ALIGNMENT.md](docs/SPEC_ALIGNMENT.md), section 4), and most of the wider ML vision in [docs/ML_Architecture_Design.md](docs/ML_Architecture_Design.md) is design only. | The implementation covers the Fault Handling Agent and a first AI Framework, not the complete vision. | Follow the roadmap of the ML architecture document. |
 
-### O-RAN fault management
+#### O-RAN fault management
 
 | # | Priority | Technical debt | Consequence | Proposed improvement |
 |---|---|---|---|---|
